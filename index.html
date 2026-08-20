@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ageify</title>
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <div class="app-viewport">
+        <!-- Floating Glass Header -->
+        <header class="glass-header">
+       <div class="brand">
+    <!-- Replace the ⌘ div with an image tag -->
+    <img src="icon.png" alt="Ageify Logo" class="brand-logo">
+    <div class="brand-text">
+        <h1>Ageify</h1>
+        <span>Age Calculator</span>
+    </div>
+</div>
+            <div class="header-actions">
+                <button id="themeToggle" class="glass-icon-btn" aria-label="Toggle Theme">
+                    <span class="icon">🌓</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Segmented iOS Tab Navigation -->
+        <nav class="glass-segmented-control">
+            <button class="segment-btn active" data-target="tab-core">Duration & Age</button>
+            <button class="segment-btn" data-target="tab-milestones">Milestones & Bio</button>
+            <button class="segment-btn" data-target="tab-planetary">Planetary & Zodiac</button>
+            <button class="segment-btn" data-target="tab-engine">Date Engine</button>
+        </nav>
+
+        <!-- Main Dynamic Glass Container -->
+        <main class="content-stage">
+            <!-- TAB 1: Core Calculation -->
+            <section id="tab-core" class="tab-pane active">
+                <div class="glass-grid-2">
+                    <div class="glass-card controls-card">
+                        <div class="card-header">
+                            <h2>Temporal Parameters</h2>
+                            <button class="badge-pill" id="btnSetNow">Set to Now</button>
+                        </div>
+                        <form id="calcForm" class="glass-form">
+                            <div class="input-group">
+                                <label for="startDate">Primary Date (DOB / Start)</label>
+                                <input type="datetime-local" id="startDate" class="glass-input" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="endDate">Target Comparative Date</label>
+                                <input type="datetime-local" id="endDate" class="glass-input">
+                            </div>
+                            <div class="input-group">
+                                <label for="timezone">Operational Timezone</label>
+                                <select id="timezone" class="glass-input"></select>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="glass-primary-btn">Compute Breakdown</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="glass-card hero-display">
+                        <span class="hero-label">Primary Chronological Delta</span>
+                        <div class="hero-age" id="heroAge">
+                            <span class="val" id="dispYears">0</span><span class="unit">Y</span>
+                            <span class="val" id="dispMonths">0</span><span class="unit">M</span>
+                            <span class="val" id="dispDays">0</span><span class="unit">D</span>
+                        </div>
+                        <div class="hero-sub" id="dispClock">00h 00m 00s</div>
+                        <div class="live-pulse">
+                            <span class="pulse-dot"></span> Real-time ticking engine active
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aggregates Grid -->
+                <div class="glass-grid-4 stats-grid">
+                    <div class="glass-stat-card">
+                        <span class="stat-title">Total Solar Days</span>
+                        <span class="stat-value" id="aggDays">0</span>
+                    </div>
+                    <div class="glass-stat-card">
+                        <span class="stat-title">Total Weeks</span>
+                        <span class="stat-value" id="aggWeeks">0</span>
+                    </div>
+                    <div class="glass-stat-card">
+                        <span class="stat-title">Hours Elapsed</span>
+                        <span class="stat-value" id="aggHours">0</span>
+                    </div>
+                    <div class="glass-stat-card">
+                        <span class="stat-title">Seconds Spectrum</span>
+                        <span class="stat-value font-mono" id="aggSeconds">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: Milestones & Biology -->
+            <section id="tab-milestones" class="tab-pane">
+                <div class="glass-grid-2">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h2>Next Milestones</h2>
+                        </div>
+                        <div class="milestone-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-icon">🎂</div>
+                                <div class="timeline-meta">
+                                    <h4>Next Birthday (Turning <span id="turningAge">0</span>)</h4>
+                                    <p id="nextBdayCountdown">--</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-icon">⭐</div>
+                                <div class="timeline-meta">
+                                    <h4>Golden Birthday</h4>
+                                    <p id="goldenBdayText">--</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-icon">🚀</div>
+                                <div class="timeline-meta">
+                                    <h4>10,000 Days on Earth</h4>
+                                    <p id="tenKDayText">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h2>Biological Estimates</h2>
+                        </div>
+                        <div class="glass-grid-2 nested">
+                            <div class="bio-tile">
+                                <span class="bio-icon">❤️</span>
+                                <span class="bio-metric" id="bioHeartbeats">0</span>
+                                <span class="bio-desc">Estimated Heartbeats</span>
+                            </div>
+                            <div class="bio-tile">
+                                <span class="bio-icon">🫁</span>
+                                <span class="bio-metric" id="bioBreaths">0</span>
+                                <span class="bio-desc">Breaths Taken</span>
+                            </div>
+                            <div class="bio-tile">
+                                <span class="bio-icon">💤</span>
+                                <span class="bio-metric" id="bioSleep">0 hrs</span>
+                                <span class="bio-desc">Cumulative Sleep</span>
+                            </div>
+                            <div class="bio-tile">
+                                <span class="bio-icon">👁️</span>
+                                <span class="bio-metric" id="bioBlinks">0</span>
+                                <span class="bio-desc">Natural Eye Blinks</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: Planetary & Astrological -->
+            <section id="tab-planetary" class="tab-pane">
+                <div class="glass-grid-2">
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h2>Planetary Solar Coordinates</h2>
+                        </div>
+                        <div class="planetary-list" id="planetaryList">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h2>Cultural & Astrological Metrics</h2>
+                        </div>
+                        <div class="astro-container">
+                            <div class="astro-badge-main">
+                                <span class="astro-sign-symbol" id="zodiacSymbol">♈</span>
+                                <div class="astro-sign-text">
+                                    <h3 id="zodiacName">--</h3>
+                                    <span id="zodiacElement">--</span>
+                                </div>
+                            </div>
+                            <div class="cultural-details">
+                                <div class="detail-row">
+                                    <span>Chinese Zodiac:</span>
+                                    <strong id="chineseZodiac">--</strong>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Official Birthstone:</span>
+                                    <strong id="birthstone">--</strong>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Life Path Number:</span>
+                                    <strong id="lifePath">--</strong>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Born on Day:</span>
+                                    <strong id="bornWeekday">--</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: Date Manipulation Engine -->
+            <section id="tab-engine" class="tab-pane">
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h2>Precision Date Shift & Working Days</h2>
+                    </div>
+                    <form id="manipForm" class="glass-form">
+                        <div class="glass-grid-3">
+                            <div class="input-group">
+                                <label>Base Reference Date</label>
+                                <input type="datetime-local" id="manipBaseDate" class="glass-input" required>
+                            </div>
+                            <div class="input-group">
+                                <label>Operation Mode</label>
+                                <select id="manipOp" class="glass-input">
+                                    <option value="add">Add (+)</option>
+                                    <option value="sub">Subtract (-)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Business Days Mode</label>
+                                <select id="manipWorkdays" class="glass-input">
+                                    <option value="false">Standard Calendar Days</option>
+                                    <option value="true">Exclude Weekends (Mon-Fri)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="glass-grid-3">
+                            <div class="input-group">
+                                <label>Years</label>
+                                <input type="number" id="shiftYears" class="glass-input" value="0" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Months</label>
+                                <input type="number" id="shiftMonths" class="glass-input" value="0" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label>Days</label>
+                                <input type="number" id="shiftDays" class="glass-input" value="30" min="0">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="glass-primary-btn">Calculate Offset Target</button>
+                    </form>
+
+                    <div class="result-box" id="manipResultBox" style="display: none;">
+                        <span class="result-title">Projected Temporal Output:</span>
+                        <div class="result-timestamp" id="manipOutputDate">--</div>
+                        <div class="result-weekday" id="manipOutputWeekday">--</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
